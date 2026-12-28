@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  APK_NAME: WiFiDrop-1.1.apk
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,14 +35,28 @@ jobs:
       - name: Préparer l'APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/WiFiDrop.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/$APK_NAME"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          {
+            echo "== aapt badging =="
+            "$BT/aapt" dump badging "dist/$APK_NAME" | head -30 || true
+            echo
+            echo "== apksigner =="
+            "$BT/apksigner" verify --verbose --print-certs "dist/$APK_NAME" || true
+            echo
+            echo "== contenu =="
+            unzip -l "dist/$APK_NAME" || true
+            echo
+            echo "== empreinte =="
+            sha256sum "dist/$APK_NAME" || true
+          } > dist/info.txt 2>&1
           ls -lh dist
 
       - name: Artefact
         uses: actions/upload-artifact@v4
         with:
           name: WiFiDrop-apk
-          path: dist/WiFiDrop.apk
+          path: dist/${{ env.APK_NAME }}
 
       - name: Publier la release
         env:
@@ -47,10 +64,20 @@ jobs:
         run: |
           TAG="v1.0.${{ github.run_number }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/WiFiDrop.apk --clobber
+            gh release upload "$TAG" "dist/$APK_NAME" --clobber
           else
-            gh release create "$TAG" dist/WiFiDrop.apk \
+            gh release create "$TAG" "dist/$APK_NAME" \
               --title "WiFi Drop $TAG" \
               --notes "APK prêt à installer sur la tablette Android." \
               --latest
           fi
+
+      - name: Publier sur la branche build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan build
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f dist
+          git commit -m "WiFi Drop ${{ github.run_number }}"
+          git push -f origin HEAD:build
