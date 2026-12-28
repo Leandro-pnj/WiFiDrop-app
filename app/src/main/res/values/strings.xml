@@ -25,4 +25,5 @@
     <string name="no_installer">Aucune application pour ouvrir ce fichier</string>
     <string name="deleted">Fichier supprimé</string>
     <string name="hint">Touchez un fichier pour l\'ouvrir, appui long pour plus d\'options</string>
+    <string name="save_public">Enregistrer dans Téléchargements/WiFi Drop</string>
 </resources>

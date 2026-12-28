@@ -35,7 +35,7 @@ public class WebServer {
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private static final Charset ASCII = Charset.forName("US-ASCII");
 
-    private final File dir;
+    private volatile File dir;
     private final byte[] indexHtml;
     private final Listener listener;
 
@@ -52,6 +52,10 @@ public class WebServer {
 
     public int getPort() {
         return port;
+    }
+
+    public void setDir(File dir) {
+        this.dir = dir;
     }
 
     /** Démarre le serveur sur le premier port libre à partir de firstPort. */

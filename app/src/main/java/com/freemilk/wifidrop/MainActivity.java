@@ -21,6 +21,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import android.widget.BaseAdapter;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -64,6 +65,7 @@ public class MainActivity extends Activity implements WebServer.Listener {
     private ImageView qrView;
     private TextView emptyView;
     private ListView listView;
+    private CheckBox publicBox;
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -86,7 +88,18 @@ public class MainActivity extends Activity implements WebServer.Listener {
         emptyView = findViewById(R.id.empty);
         listView = findViewById(R.id.list);
 
+        if (Storage.wantsPublic(this)) {
+            Storage.migrate(this);
+        }
         storageDir = Storage.dir(this);
+
+        publicBox = findViewById(R.id.public_storage);
+        publicBox.setChecked(Storage.wantsPublic(this));
+        publicBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Storage.setWantsPublic(this, isChecked);
+            applyStorage();
+            maybeAskPermission();
+        });
 
         listView.setAdapter(adapter);
         listView.setOnItemClickListener((parent, view, position, id) ->
@@ -98,6 +111,33 @@ public class MainActivity extends Activity implements WebServer.Listener {
         findViewById(R.id.copy).setOnClickListener(v -> copyAddress());
 
         startServer();
+        maybeAskPermission();
+    }
+
+    private void maybeAskPermission() {
+        if (Storage.wantsPublic(this) && !Storage.canWritePublic(this)
+                && Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT < 29) {
+            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 1) {
+            applyStorage();
+        }
+    }
+
+    private void applyStorage() {
+        if (Storage.wantsPublic(this)) {
+            Storage.migrate(this);
+        }
+        storageDir = Storage.dir(this);
+        if (server != null) {
+            server.setDir(storageDir);
+        }
+        refreshFiles();
     }
 
     private void startServer() {
@@ -237,19 +277,39 @@ public class MainActivity extends Activity implements WebServer.Listener {
                     .show();
             return;
         }
-        Uri uri = ReceivedFileProvider.uriFor(this, file.getName());
+        Uri uri = uriFor(file);
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(uri, apk ? "application/vnd.android.package-archive" : guessType(file.getName()));
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             startActivity(intent);
+            return;
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.no_installer, Toast.LENGTH_SHORT).show();
+            // certains anciens Android n'acceptent que ACTION_INSTALL_PACKAGE
         }
+        if (apk) {
+            try {
+                Intent install = new Intent(Intent.ACTION_INSTALL_PACKAGE, uri);
+                install.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true);
+                install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(install);
+                return;
+            } catch (ActivityNotFoundException ignored) {
+            }
+        }
+        Toast.makeText(this, R.string.no_installer, Toast.LENGTH_SHORT).show();
+    }
+
+    private Uri uriFor(File file) {
+        // Avant Android 7.0, l'installeur n'ouvre un APK qu'avec une URI fichier
+        if (Build.VERSION.SDK_INT >= 24) {
+            return ReceivedFileProvider.uriFor(this, file.getName());
+        }
+        return Uri.fromFile(file);
     }
 
     private void shareFile(final File file) {
-        Uri uri = ReceivedFileProvider.uriFor(this, file.getName());
+        Uri uri = uriFor(file);
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType(guessType(file.getName()));
         intent.putExtra(Intent.EXTRA_STREAM, uri);

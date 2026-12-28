@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  APK_NAME: WiFiDrop-1.2.apk
+  APK_NAME: WiFiDrop-1.3.apk
 
 jobs:
   build:

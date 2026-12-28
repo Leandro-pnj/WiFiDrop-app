@@ -5,6 +5,7 @@ Recevez sur une tablette Android les fichiers envoyés depuis l'iPhone, en Wi-Fi
 - **L'APK** (`app/`) démarre un petit serveur web sur la tablette et affiche son adresse + un QR code.
 - **La page web** (`app/src/main/assets/index.html`) est envoyée par la tablette elle-même : on l'ouvre sur l'iPhone (Safari ou le navigateur de FreeMilk) à l'adresse affichée, on choisit ses fichiers, ils arrivent sur la tablette.
 - Sur la tablette, un fichier `.apk` reçu s'installe d'une touche ; les autres fichiers s'ouvrent ou se partagent.
+- Les fichiers reçus arrivent dans **Téléchargements/WiFi Drop**, donc visibles dans « Mes fichiers » ; une case dans l'app permet de revenir au dossier privé de l'application.
 
 ## Installer
 
