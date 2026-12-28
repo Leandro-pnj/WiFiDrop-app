@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WiFi Drop</string>
+    <string name="subtitle">Recevez les fichiers envoyés depuis votre iPhone</string>
+    <string name="step1">Sur l\'iPhone, connectez-vous au même Wi-Fi puis ouvrez cette adresse :</string>
+    <string name="copy">Copier l\'adresse</string>
+    <string name="copied">Adresse copiée</string>
+    <string name="starting">Démarrage…</string>
+    <string name="no_wifi">Connectez la tablette au Wi-Fi pour obtenir une adresse.</string>
+    <string name="port_error">Impossible de démarrer le serveur : %1$s</string>
+    <string name="received">Fichiers reçus</string>
+    <string name="empty">Aucun fichier reçu pour le moment.\nEnvoyez-en depuis l\'iPhone, ils apparaîtront ici.</string>
+    <string name="qr_desc">QR code de l\'adresse du serveur</string>
+    <string name="ready">Serveur prêt · port %1$d · touchez un fichier APK pour l\'installer</string>
+    <string name="open">Ouvrir</string>
+    <string name="share">Partager</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete_title">Supprimer ce fichier ?</string>
+    <string name="delete_msg">%1$s sera effacé de la tablette.</string>
+    <string name="allow_title">Autoriser l\'installation</string>
+    <string name="allow_msg">Android demande l\'autorisation d\'installer des applications depuis WiFi Drop. Activez-la, puis revenez dans l\'application.</string>
+    <string name="settings">Réglages</string>
+    <string name="later">Plus tard</string>
+    <string name="no_installer">Aucune application pour ouvrir ce fichier</string>
+    <string name="deleted">Fichier supprimé</string>
+    <string name="hint">Touchez un fichier pour l\'ouvrir, appui long pour plus d\'options</string>
+</resources>
