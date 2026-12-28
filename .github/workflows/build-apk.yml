@@ -29,6 +29,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Même clé de signature à chaque build
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: wifidrop-debug-keystore-v1
+
       - name: Build APK
         run: gradle :app:assembleDebug --no-daemon --stacktrace
 
