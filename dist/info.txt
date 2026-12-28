@@ -1,0 +1,85 @@
+== aapt badging ==
+package: name='com.freemilk.wifidrop' versionCode='4' versionName='1.3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'16'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
+application-label:'WiFi Drop'
+application-icon-120:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application: label='WiFi Drop' icon='res/mipmap-anydpi-v26/ic_launcher.xml'
+application-debuggable
+launchable-activity: name='com.freemilk.wifidrop.MainActivity'  label='WiFi Drop' icon=''
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28'
+uses-implied-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28' reason='requested WRITE_EXTERNAL_STORAGE'
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.wifi'
+  uses-implied-feature: name='android.hardware.wifi' reason='requested android.permission.ACCESS_WIFI_STATE permission'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+
+== apksigner ==
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 989ea87d3ec849150d7e2a893def8b6a28985b027b20ebe88de3dde0122cc4d3
+V2 Signer: certificate SHA-1 digest: 4d5fd1dfb4a5e56ca2a474b1879db683c57ab96d
+V2 Signer: certificate MD5 digest: d8b470232a30d7c520ddc90187744d24
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 8746be02ba8f68f404f8f3f819c2a6f83b4ac2a7923c1fbbfd9bcba8d4aedafb
+V2 Signer: public key SHA-1 digest: 302a984df4b39547decb6bd156bb71f3708a6d24
+V2 Signer: public key MD5 digest: 02a80193cf0139f1b81416e172be71b8
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+
+== contenu ==
+Archive:  dist/WiFiDrop-1.3.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
+   602292  1981-01-01 01:01   classes.dex
+    12038  1981-01-01 01:01   assets/index.html
+     3528  1981-01-01 01:01   AndroidManifest.xml
+      700  1981-01-01 01:01   res/drawable-anydpi-v21/ic_launcher_foreground.xml
+      773  1981-01-01 01:01   res/drawable-hdpi-v4/ic_launcher_foreground.png
+      452  1981-01-01 01:01   res/drawable-ldpi-v4/ic_launcher_foreground.png
+      551  1981-01-01 01:01   res/drawable-mdpi-v4/ic_launcher_foreground.png
+     1012  1981-01-01 01:01   res/drawable-xhdpi-v4/ic_launcher_foreground.png
+     1566  1981-01-01 01:01   res/drawable-xxhdpi-v4/ic_launcher_foreground.png
+     2227  1981-01-01 01:01   res/drawable-xxxhdpi-v4/ic_launcher_foreground.png
+      484  1981-01-01 01:01   res/drawable/bg_button.xml
+      484  1981-01-01 01:01   res/drawable/bg_card.xml
+      484  1981-01-01 01:01   res/drawable/bg_qr.xml
+     4260  1981-01-01 01:01   res/layout-v21/activity_main.xml
+     4216  1981-01-01 01:01   res/layout/activity_main.xml
+     1000  1981-01-01 01:01   res/layout/item_file.xml
+     1604  1981-01-01 01:01   res/mipmap-anydpi-v21/ic_launcher.xml
+      448  1981-01-01 01:01   res/mipmap-anydpi-v26/ic_launcher.xml
+     6132  1981-01-01 01:01   resources.arsc
+     1883  1981-01-01 01:01   META-INF/CERT.SF
+     1159  1981-01-01 01:01   META-INF/CERT.RSA
+     1828  1981-01-01 01:01   META-INF/MANIFEST.MF
+---------                     -------
+   649177                     23 files
+
+== empreinte ==
+8d570d160252e9a6e745e7cf667d397c3cace3e9dfb892d48af2fd4542162504  dist/WiFiDrop-1.3.apk
