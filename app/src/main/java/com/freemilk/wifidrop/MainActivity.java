@@ -36,7 +36,7 @@ import java.io.InputStream;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,6 +49,7 @@ public class MainActivity extends Activity implements WebServer.Listener {
 
     private static final int FIRST_PORT = 8080;
     private static final int PORT_ATTEMPTS = 16;
+    private static final Charset UTF8 = Charset.forName("UTF-8");
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final FileAdapter adapter = new FileAdapter();
@@ -120,7 +121,7 @@ public class MainActivity extends Activity implements WebServer.Listener {
             return out.toByteArray();
         } catch (Exception e) {
             return "<!doctype html><meta charset=utf-8><h1>WiFi Drop</h1><p>Page indisponible.</p>"
-                    .getBytes(StandardCharsets.UTF_8);
+                    .getBytes(UTF8);
         }
     }
 
@@ -168,7 +169,11 @@ public class MainActivity extends Activity implements WebServer.Listener {
                 }
             }
         }
-        Collections.sort(files, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        Collections.sort(files, (a, b) -> {
+            long ta = a.lastModified();
+            long tb = b.lastModified();
+            return ta == tb ? 0 : (ta < tb ? 1 : -1);
+        });
         adapter.setItems(files);
         emptyView.setVisibility(files.isEmpty() ? View.VISIBLE : View.GONE);
     }

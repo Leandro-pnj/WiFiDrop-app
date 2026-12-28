@@ -12,7 +12,7 @@ import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -31,6 +31,9 @@ public class WebServer {
     public interface Listener {
         void onFilesChanged();
     }
+
+    private static final Charset UTF8 = Charset.forName("UTF-8");
+    private static final Charset ASCII = Charset.forName("US-ASCII");
 
     private final File dir;
     private final byte[] indexHtml;
@@ -164,7 +167,7 @@ public class WebServer {
         }
         String expect = headers.get("expect");
         if (expect != null && expect.toLowerCase(Locale.ROOT).contains("100-continue")) {
-            out.write("HTTP/1.1 100 Continue\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+            out.write("HTTP/1.1 100 Continue\r\n\r\n".getBytes(ASCII));
             out.flush();
         }
 
@@ -252,7 +255,11 @@ public class WebServer {
                 }
             }
         }
-        Collections.sort(files, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        Collections.sort(files, (a, b) -> {
+            long ta = a.lastModified();
+            long tb = b.lastModified();
+            return ta == tb ? 0 : (ta < tb ? 1 : -1);
+        });
         StringBuilder sb = new StringBuilder("[");
         for (int i = 0; i < files.size(); i++) {
             File file = files.get(i);
@@ -370,7 +377,7 @@ public class WebServer {
 
     private static String urlEncode(String value) {
         StringBuilder sb = new StringBuilder();
-        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = value.getBytes(UTF8);
         for (byte b : bytes) {
             int c = b & 0xff;
             if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
@@ -445,7 +452,7 @@ public class WebServer {
             head.append(extraHeaders);
         }
         head.append("Connection: close\r\n\r\n");
-        out.write(head.toString().getBytes(StandardCharsets.UTF_8));
+        out.write(head.toString().getBytes(UTF8));
         out.write(body);
     }
 
@@ -454,11 +461,11 @@ public class WebServer {
         head.append("HTTP/1.1 ").append(code).append(' ').append(statusText(code)).append("\r\n");
         head.append(headers);
         head.append("Connection: close\r\n\r\n");
-        out.write(head.toString().getBytes(StandardCharsets.UTF_8));
+        out.write(head.toString().getBytes(UTF8));
     }
 
     private static void sendJson(OutputStream out, int code, String json) throws IOException {
-        send(out, code, "application/json; charset=utf-8", json.getBytes(StandardCharsets.UTF_8), null);
+        send(out, code, "application/json; charset=utf-8", json.getBytes(UTF8), null);
     }
 
     private static String statusText(int code) {
@@ -495,7 +502,7 @@ public class WebServer {
         if (b == -1 && buffer.size() == 0) {
             return null;
         }
-        return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
+        return new String(buffer.toByteArray(), UTF8);
     }
 
     private static void copyExactly(InputStream in, OutputStream out, long length) throws IOException {

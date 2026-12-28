@@ -89,7 +89,7 @@
             android:layout_width="190dp"
             android:layout_height="190dp"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="18dp"
+            android:layout_marginLeft="18dp"
             android:background="@drawable/bg_qr"
             android:contentDescription="@string/qr_desc"
             android:padding="10dp"

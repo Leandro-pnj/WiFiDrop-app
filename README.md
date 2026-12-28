@@ -13,7 +13,7 @@ Recevez sur une tablette Android les fichiers envoyés depuis l'iPhone, en Wi-Fi
 3. Ouvrir **WiFi Drop**, laisser la tablette et l'iPhone sur le même Wi-Fi.
 4. Sur l'iPhone, ouvrir l'adresse affichée (ou scanner le QR code), choisir ses fichiers, c'est envoyé.
 
-L'application fonctionne à partir d'Android 5.0 (Lollipop) et l'APK est signé en v1 (JAR) pour être accepté par Android 5 et 6.
+L'application fonctionne à partir d'Android 4.1 (Jelly Bean) et l'APK est signé en v1 (JAR) pour être accepté par les anciens Android.
 
 ## Développement
 
